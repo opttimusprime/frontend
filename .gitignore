@@ -2,18 +2,41 @@
 .terraform/
 *.tfstate
 *.tfstate.*
-*.tfplan
+crash.log
+crash.*.log
+
+# Terraform plan files
+*tfplan
+*destroyplan
+*_plan
+
+# Terraform variable files
+*.tfvars.json
+
+# Terraform override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.secrets.env
+*.pem
+*.key
 
 # IDE
 .vscode/
 .idea/
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
 
 # Logs
 *.log
 
-# Helm
+# Helm packaged charts
 *.tgz
