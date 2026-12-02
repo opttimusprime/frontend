@@ -11,10 +11,10 @@ pipeline {
     }
 
     environment {
-        AWS_REGION   = 'us-east-1'
+        AWS_REGION   = 'ap-southeast-2'
         EKS_CLUSTER  = 'roboshop-dev-eks'
 
-        ECR_REGISTRY = '717090908085.dkr.ecr.us-east-1.amazonaws.com'
+        ECR_REGISTRY = '717090908085.dkr.ecr.ap-southeast-2.amazonaws.com'
         ECR_REPO     = 'roboshop/frontend'
 
         K8S_NAMESPACE = 'frontend'
