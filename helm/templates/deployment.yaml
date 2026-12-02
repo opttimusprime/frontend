@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: "717090908085.dkr.ecr.us-east-1.amazonaws.com/roboshop/frontend@{{ required "image.digest must be provided" .Values.image.digest }}"
+          image: "072128243585.dkr.ecr.ap-southeast-2.amazonaws.com/roboshop/frontend@{{ required "image.digest must be provided" .Values.image.digest }}"
           imagePullPolicy: IfNotPresent
 
           ports:
