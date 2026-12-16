@@ -2,6 +2,12 @@
 pipeline {
     agent any
 
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        skipDefaultCheckout(true)
+    }
+
     environment {
         AWS_REGION   = 'ap-southeast-2'
         ECR_REGISTRY = '072128243585.dkr.ecr.ap-southeast-2.amazonaws.com'
@@ -23,12 +29,44 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Validate Application') {
             steps {
                 sh '''
-                    echo "Frontend is a static Nginx application"
-                    echo "No dependencies to install"
+                    test -f app/index.html
+                    test -f app/js/controller.js
+                    test -f app/js/auto-complete.js
+                    test -d app/css
+                    test -f nginx.conf
+                    test -f Dockerfile
+
+                    echo "Frontend application files validated"
                 '''
+            }
+        }
+
+        stage('SonarQube Scan') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            "${scannerHome}/bin/sonar-scanner" \
+                                -Dsonar.projectKey=roboshop-frontend \
+                                -Dsonar.projectName=roboshop-frontend \
+                                -Dsonar.sources=app \
+                                '-Dsonar.exclusions=**/images/**,**/media/**'
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
             }
         }
 
